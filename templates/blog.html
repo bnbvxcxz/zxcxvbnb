@@ -15,7 +15,7 @@
         <ul class="posts">
             {% for page in section.pages %}
             <li>
-                <a href="{{ page.permalink | trim_end_matches(pat='/') }}.md">{{ page.title }}.md</a>
+                <a href="{{ page.permalink | trim_end(pat='/') }}.md">{{ page.title }}.md</a>
                 <span class="date">{{ page.date | date(format="%m-%d-%Y") }}</span>
             </li>
             {% endfor %}
