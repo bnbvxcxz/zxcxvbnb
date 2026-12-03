@@ -25,17 +25,21 @@ a:hover {
 header, .site-header {
     background-color: #23252d;
     color: #FAFAFF;
-    padding: 3px 1% 3px 1%;
+    padding: 4px 1%;
     line-height: 1.2;
     text-align: left;
     margin: 0;
     border-bottom: 1px solid rgb(22, 23, 28);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
 }
 
 header strong, .site-header strong {
     font-size: 1.05rem;
     color: #FAFAFF;
-    margin-right: 12px;
+    margin: 0;
 }
 
 header strong a.site-title, .site-header strong a.site-title {
@@ -51,22 +55,27 @@ header strong a.site-title:hover, .site-header strong a.site-title:hover {
 }
 
 nav, .site-header .nav {
-    display: inline-block;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
 }
 
 nav a, .site-header .nav a {
-    margin: 0 4px;
+    margin: 0;
     font-size: 0.95rem;
 }
 
 .nav-cluster {
-    display: inline-block;
-    white-space: nowrap;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
 }
 
 .sep {
     color: #9494be;
-    margin: 0 4px;
+    margin: 0;
 }
 
 main {
@@ -167,6 +176,31 @@ video, iframe {
     width: 100%;
     display: block;
     margin: 6px 0 20px 0;
+}
+
+.video-block {
+    margin: 0 0 24px 0;
+}
+
+.video-block video {
+    max-width: 650px;
+    width: 100%;
+    display: block;
+    margin: 0;
+    border: 1px solid #2a2c35;
+    background: #000000;
+}
+
+.video-block figcaption {
+    margin-top: 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.8rem;
+    color: #aeaede;
+    line-height: 1.4;
+}
+
+.video-block .video-name {
+    color: inherit;
 }
 
 .file-ext {

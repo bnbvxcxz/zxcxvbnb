@@ -13,19 +13,19 @@
     <main>
         {% set meta = load_data(path="data/videos.json", required=false) %}
         {% for video in page.extra.videos %}
-        {% set ext = video.src | split(pat=".") | last %}
         {% set filename = video.src | split(pat="/") | last %}
         {% set auto_date = "" %}
         {% if meta %}
         {% set auto_date = meta | get(key=filename, default="") %}
         {% endif %}
         {% set display_date = video.date | default(value=auto_date) %}
-        <h3>{{ video.title }}.{{ ext }}{% if display_date != "" %} <span style="color: #aeaede; font-size: 0.85em; font-weight: normal;">· created {{ display_date }}</span>{% endif %}</h3>
-
-        <video controls {% if video.autoplay %}autoplay muted{% endif %} {% if video.loop %}loop{% endif %}>
-            <source src="{{ video.src }}">
-            Your browser does not support the video tag.
-        </video>
+        <figure class="video-block">
+            <video controls preload="metadata" {% if video.autoplay | default(value=false) %}autoplay muted{% endif %} {% if video.loop | default(value=true) %}loop{% endif %}>
+                <source src="{{ video.src }}">
+                Your browser does not support the video tag.
+            </video>
+            <figcaption><span class="video-name">{{ filename }}</span>{% if display_date != "" %}<span class="video-meta"> · created {{ display_date }}</span>{% endif %}</figcaption>
+        </figure>
         {% endfor %}
     </main>
 </body>
